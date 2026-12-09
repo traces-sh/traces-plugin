@@ -91,8 +91,10 @@ codex plugin marketplace add traces-sh/traces-plugin
 codex plugin add traces@traces
 ```
 
-In the desktop app, open **Plugins**, select the `Traces` marketplace, and install
-`traces`. Start a new Codex chat afterward.
+The `marketplace add` command is required: the ChatGPT desktop app can't add a
+Git marketplace by itself. After it runs, you can install with `codex plugin add`
+or, in the desktop app, open **Plugins**, select the `Traces` marketplace, and
+install `traces`. Start a new Codex chat afterward.
 
 For local testing, add a checkout as a local marketplace (this folder, or the monorepo
 root):

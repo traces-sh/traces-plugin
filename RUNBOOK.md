@@ -92,8 +92,11 @@ rm -rf "$H"
 
 ### Desktop app (unverified)
 
-Restart the ChatGPT desktop app, open **Plugins**, pick the `Traces` marketplace,
-install `traces`, and start a new chat. On macOS you can open a local marketplace
+The desktop app has no way to add a Git marketplace for individual users, so run
+`codex plugin marketplace add traces-sh/traces-plugin` first. Then restart the
+ChatGPT desktop app, open **Plugins**, pick the `Traces` marketplace, install
+`traces`, and start a new chat. (Workspace admins can import the marketplace from
+its GitHub URL in workspace settings; whether hooks deploy that way is unverified.) On macOS you can open a local marketplace
 directly:
 
 ```bash
