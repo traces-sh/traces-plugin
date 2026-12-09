@@ -1,0 +1,11 @@
+# Local development
+.DS_Store
+node_modules/
+
+# Staged release binaries are produced by the release pipeline.
+plugins/traces/bin/darwin-*/traces
+plugins/traces/bin/linux-*/traces
+plugins/traces/bin/windows-*/traces.exe
+
+# Hook runtime state and logs
+.traces-plugin/

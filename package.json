@@ -1,0 +1,17 @@
+{
+  "name": "@traces/desktop-plugin",
+  "version": "0.1.5",
+  "private": true,
+  "description": "Thin desktop plugin wrapper for Traces MCP and local trace publishing.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate-package.js",
+    "stage:cli": "node scripts/stage-cli.js",
+    "pin:cli": "node scripts/pin-cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

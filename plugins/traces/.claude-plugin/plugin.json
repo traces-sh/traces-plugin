@@ -1,0 +1,14 @@
+{
+  "name": "traces",
+  "displayName": "Traces",
+  "version": "0.1.5",
+  "description": "Browse Traces through hosted MCP and privately publish local agent sessions.",
+  "author": {
+    "name": "Traces",
+    "url": "https://traces.com"
+  },
+  "homepage": "https://traces.com/docs/mcp",
+  "repository": "https://github.com/traces-sh/traces-plugin",
+  "license": "MIT",
+  "keywords": ["traces", "observability", "sessions", "mcp"]
+}

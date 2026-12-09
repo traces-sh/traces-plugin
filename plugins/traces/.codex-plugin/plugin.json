@@ -1,0 +1,68 @@
+{
+  "name": "traces",
+  "version": "0.1.5",
+  "description": "Browse Traces through hosted MCP and privately publish local agent sessions.",
+  "author": {
+    "name": "Traces",
+    "url": "https://traces.com"
+  },
+  "homepage": "https://traces.com/docs/mcp",
+  "repository": "https://github.com/traces-sh/traces-plugin",
+  "license": "MIT",
+  "keywords": ["traces", "observability", "sessions", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup/SKILL.md"
+    }
+  },
+  "hooks": {
+    "hooks": {
+      "SessionStart": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node \"${PLUGIN_ROOT}/scripts/session-start.js\" codex",
+              "timeout": 10
+            }
+          ]
+        }
+      ],
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node \"${PLUGIN_ROOT}/scripts/publish.js\" codex",
+              "timeout": 10
+            }
+          ]
+        }
+      ],
+      "Interrupt": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node \"${PLUGIN_ROOT}/scripts/publish.js\" codex",
+              "timeout": 3
+            }
+          ]
+        }
+      ],
+      "SessionEnd": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node \"${PLUGIN_ROOT}/scripts/publish.js\" codex",
+              "timeout": 3
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

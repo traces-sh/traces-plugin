@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developers.openai.com/codex/schemas/marketplace.json",
+  "name": "traces",
+  "owner": {
+    "name": "Traces",
+    "url": "https://traces.com"
+  },
+  "interface": {
+    "displayName": "Traces"
+  },
+  "plugins": [
+    {
+      "name": "traces",
+      "source": {
+        "source": "local",
+        "path": "./plugins/traces"
+      },
+      "description": "Browse Traces through hosted MCP and privately publish local agent sessions.",
+      "version": "0.1.5",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

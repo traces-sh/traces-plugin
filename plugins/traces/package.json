@@ -1,0 +1,5 @@
+{
+  "name": "@traces/desktop-plugin-runtime",
+  "private": true,
+  "type": "module"
+}

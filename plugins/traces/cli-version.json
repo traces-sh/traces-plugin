@@ -1,0 +1,11 @@
+{
+  "version": "v0.6.49",
+  "repo": "market-dot-dev/traces-binaries",
+  "sha256": {
+    "darwin-arm64": "363713b7bd6e77aa7dcae302e6ababac52e4bc035f7acb7c78115c39345eb4e3",
+    "darwin-x64": "1fde0dc2f75ecf76831729bd79a05dafaf09fc810d271b9cd923ad0094c6cd81",
+    "linux-arm64": "51241a94deb5db4f55c243e04d9ed9b7aea28bd0dd14fdf2e65268a9b343f10f",
+    "linux-x64": "dfc4956923b7fc6f94097bb378533207f4456337dfdb8cf7e20ad9ff00e4eea3",
+    "windows-x64": "f886b56106b8899fa79820033e3b3bcf6c9b1667276a3c4e0b0f9529f997cc31"
+  }
+}
