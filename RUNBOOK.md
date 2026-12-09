@@ -254,7 +254,7 @@ cut a plugin release (section 8); users download the new CLI on next use.
 
    ```bash
    git switch main && git pull
-   codex-plugin/scripts/publish-public.sh
+   codex-plugin/scripts/publish-marketplace.sh
    ```
 
    This copies `codex-plugin/` into `traces-sh/traces-plugin` as one commit (no

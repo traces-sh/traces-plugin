@@ -8,7 +8,8 @@
     "test": "node --test",
     "validate": "node scripts/validate-package.js",
     "stage:cli": "node scripts/stage-cli.js",
-    "pin:cli": "node scripts/pin-cli.js"
+    "pin:cli": "node scripts/pin-cli.js",
+    "publish:marketplace": "sh scripts/publish-marketplace.sh"
   },
   "engines": {
     "node": ">=18"

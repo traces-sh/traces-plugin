@@ -1,7 +1,7 @@
 #!/bin/sh
 # Publish codex-plugin/ (as committed at HEAD) to the public marketplace repo as one
 # commit. Only the folder's current contents are copied, never monorepo history.
-# Usage (from the monorepo, normally on main): codex-plugin/scripts/publish-public.sh
+# Usage (from the monorepo, normally on main): codex-plugin/scripts/publish-marketplace.sh
 set -eu
 
 REPO="${TRACES_PLUGIN_REPO:-traces-sh/traces-plugin}"
