@@ -19,6 +19,7 @@ const required = [
   "plugins/traces/scripts/publish.js",
   "plugins/traces/scripts/install-cli.js",
   "plugins/traces/scripts/share.js",
+  "plugins/traces/scripts/namespace.js",
   "plugins/traces/scripts/log.js",
   "plugins/traces/cli-version.json"
 ];

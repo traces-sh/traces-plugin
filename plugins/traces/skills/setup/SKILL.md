@@ -14,7 +14,8 @@ no hook approval step. Only download and connect the CLI, using a 300000 ms Bash
 node "${CLAUDE_PLUGIN_ROOT}/scripts/setup.js"
 ```
 
-Skip the rest of this skill when running in Claude Code.
+If the user names a namespace, add `--namespace @slug` (see "Choose a namespace"
+below). Skip the Codex section when running in Claude Code.
 
 ## Codex
 
@@ -62,6 +63,9 @@ verified) into `~/.traces-plugin/cli/`. It then reuses existing Traces CLI
 credentials, or opens the normal browser login only when needed. Do not ask the
 user to install a global CLI or modify `PATH`.
 
+If the user names a namespace ("set up Traces for @acme"), add `--namespace @acme`.
+See "Choose a namespace" below.
+
 ### 3. Connect Traces search (optional)
 
 To let Codex search and read traces, the user signs in to the Traces MCP:
@@ -84,3 +88,19 @@ A line starting `published agent=codex ... url=` means the session was uploaded
 privately. `failed ... reason=` explains what went wrong.
 
 Automatic publishing always uses private visibility.
+
+## Choose a namespace (Claude Code and Codex)
+
+When the user wants sessions to go to a specific namespace, run the setup helper
+(`setup.js`, located as described above) with that namespace:
+
+```bash
+node "<setup.js path>" --namespace @acme
+```
+
+The helper checks that the user belongs to `@acme`, then saves it to
+`~/.traces-plugin/config.json`. Sessions go there unless the session's folder has its
+own `.tracesrc` pin or a folder share rule, which keep priority. Running the helper
+without arguments shows the current setting, and `--clear-namespace` removes it. Never
+edit `config.json` by hand on the user's behalf; always go through the helper so the
+membership check runs.

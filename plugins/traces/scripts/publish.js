@@ -30,7 +30,9 @@ function main() {
     }
 
     // share.js runs the upload and logs "published ... url=" or "failed ... reason=".
-    const pid = spawnDetachedScript("share.js", [agent, sourcePath]);
+    // cwd lets share.js respect project .tracesrc pins before applying the plugin namespace.
+    const cwd = input.cwd ?? "";
+    const pid = spawnDetachedScript("share.js", [agent, sourcePath, cwd]);
     log(`started agent=${agent} pid=${pid} source=${sourcePath}`);
   } catch (error) {
     // Publishing must never block or fail the agent session.

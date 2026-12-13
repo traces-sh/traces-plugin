@@ -2,8 +2,28 @@
 // so the hook returns immediately while the upload runs.
 import { runCli } from "./cli.js";
 import { log } from "./log.js";
+import { chooseShareTarget, loadConfiguredNamespace } from "./namespace.js";
 
-const [agent = "unknown", sourcePath] = process.argv.slice(2);
+const [agent = "unknown", sourcePath, cwd] = process.argv.slice(2);
+
+function readShareRules() {
+  const result = runCli(["share", "config"], { timeout: 10_000 });
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    throw new Error(`traces share config exited ${result.status}`);
+  }
+  return JSON.parse(result.stdout).rules ?? {};
+}
+
+// Returns the namespace argument for `traces share` ("@slug" or null). Throws when a
+// plugin namespace is configured but can't be applied safely: publishing to the active
+// namespace instead could put the session somewhere the user didn't choose.
+function shareTarget() {
+  const configured = loadConfiguredNamespace();
+  if (!configured) return null;
+  if (!cwd) throw new Error("hook input had no cwd, so project pins can't be checked");
+  return chooseShareTarget({ configured, cwd, shareRules: readShareRules() }).target;
+}
 
 // The final stdout line is the share payload; earlier JSON lines can be subagent links.
 function sharePayload(stdout) {
@@ -20,8 +40,17 @@ function sharePayload(stdout) {
 }
 
 function main() {
+  let target;
+  try {
+    target = shareTarget();
+  } catch (error) {
+    log(`failed agent=${agent} code=NAMESPACE_CONFIG reason=${error.message} source=${sourcePath}`);
+    return;
+  }
+
   const args = [
     "share",
+    ...(target ? [target] : []),
     "--source-path",
     sourcePath,
     "--agent",

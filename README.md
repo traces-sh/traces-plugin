@@ -79,7 +79,8 @@ claude --plugin-dir plugins/traces
 ```
 
 Claude Code runs the plugin hooks as soon as the plugin is enabled, so there is no
-trust step. Run `/traces:setup` once to download and connect the CLI. `SessionStart`
+trust step. Run `/traces:setup @my-org` once to download and connect the CLI and choose the
+namespace sessions go to (leave out the namespace to use the CLI's active one). `SessionStart`
 reminds you when it is not connected. `Stop` and `SessionEnd` publish the session's
 `transcript_path` privately in the background, and failures go to
 `~/.traces-plugin/publish.log`.
@@ -110,6 +111,9 @@ After installation, Codex runs the packaged onboarding skill (`traces-setup`):
    the skill generates a `codex://plugins/traces?marketplacePath=...` review link
    instead. Reinstalling or updating the plugin can reset this trust.
 2. The skill runs `scripts/setup.js`, which downloads the pinned CLI and logs in.
+   `setup.js --namespace @slug` also saves a default namespace to
+   `~/.traces-plugin/config.json` after checking membership. Folder share rules and
+   project `.tracesrc` pins still win over it (`scripts/namespace.js`).
 3. Optional: `codex mcp login traces` to let Codex search traces.
 
 Hooks never run `traces login` automatically, so a background hook cannot

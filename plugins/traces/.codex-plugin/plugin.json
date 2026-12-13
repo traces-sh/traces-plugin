@@ -1,6 +1,6 @@
 {
   "name": "traces",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Browse Traces through hosted MCP and privately publish local agent sessions.",
   "author": {
     "name": "Traces",

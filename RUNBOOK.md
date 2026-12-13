@@ -138,6 +138,14 @@ node ~/.codex/plugins/cache/traces/traces/<version>/scripts/setup.js
 This reuses existing credentials (`traces whoami`) or opens the browser login.
 `TRACES_API_KEY` also works.
 
+To send sessions to one namespace, add `--namespace @slug`. Setup checks membership
+with `traces namespace list`, then writes `~/.traces-plugin/config.json`.
+`--clear-namespace` removes it, and no arguments prints the current setting. At
+upload time `share.js` passes `@slug` to `traces share` only when the session's
+folder (the hook's `cwd`) has no folder share rule (`traces share config`) and no
+`.tracesrc` pin. If the setting can't be applied (unreadable config, no `cwd`), the
+upload is skipped with `failed ... code=NAMESPACE_CONFIG`, never sent elsewhere.
+
 ### 4c. Log in to the hosted MCP (required for browsing)
 
 ```bash
@@ -167,6 +175,7 @@ of every session. The session still works.
 | `published ... url=...` | Upload finished; the URL is the private trace |
 | `failed ... code=... reason=...` | The CLI rejected the upload (e.g. not logged in) |
 | `failed ... exit=... reason=...` | The CLI crashed or printed no result |
+| `failed ... code=NAMESPACE_CONFIG reason=...` | A plugin namespace is set but couldn't be applied, so the upload was skipped (see 4b) |
 | `skip ... reason=cli-not-installed (download started)` | First run; CLI downloading |
 | `cli-install started / done / failed` | Background CLI download |
 
