@@ -262,15 +262,24 @@ cut a plugin release (section 8); users download the new CLI on next use.
    ```
 
 3. Reinstall locally (section 3), redo the section 5 checks, and run one real session.
-4. Merge to `main` in the monorepo, then publish to the public marketplace from `main`:
+4. Merge to `main` in the monorepo. That's all: the `publish` job in
+   `.github/workflows/codex-plugin.yml` runs after the plugin tests pass and copies
+   `codex-plugin/` into `traces-sh/traces-plugin` as one commit (no monorepo
+   history). It pushes with the `TRACES_PLUGIN_DEPLOY_KEY` secret, a deploy key
+   with write access to `traces-sh/traces-plugin` only. Check the run in the
+   monorepo's Actions tab; a run with no plugin changes logs "already up to date".
+
+   To publish by hand (for example if the job failed), run from an up-to-date `main`
+   with push access to `traces-sh/traces-plugin`:
 
    ```bash
-   git switch main && git pull
    codex-plugin/scripts/publish-marketplace.sh
    ```
 
-   This copies `codex-plugin/` into `traces-sh/traces-plugin` as one commit (no
-   monorepo history). Needs push access to `traces-sh/traces-plugin`.
+   To rotate the deploy key: generate a new ed25519 key, add the public half as a
+   write deploy key on `traces-sh/traces-plugin`, replace the
+   `TRACES_PLUGIN_DEPLOY_KEY` secret in `market-dot-dev/traces` with the private
+   half, then delete the old deploy key.
 5. Users refresh with `codex plugin marketplace upgrade` / `claude plugin marketplace
    update`, or a reinstall.
 

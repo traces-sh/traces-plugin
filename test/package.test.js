@@ -93,7 +93,9 @@ test("publish hook uses private visibility and the host transcript path", async 
   });
   assert.equal(result.status, 0);
 
-  for (let attempt = 0; attempt < 20 && !existsSync(argsFile); attempt++) {
+  // The upload runs detached. On macOS the first exec of the fresh fake CLI can take
+  // about a second (security scan), so allow up to 5 s; polling keeps fast runs fast.
+  for (let attempt = 0; attempt < 200 && !existsSync(argsFile); attempt++) {
     await new Promise((resolve) => setTimeout(resolve, 25));
   }
 
