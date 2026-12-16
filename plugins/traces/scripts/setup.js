@@ -6,19 +6,20 @@ import {
   saveConfiguredNamespace
 } from "./namespace.js";
 
-const USAGE = "Usage: setup.js [--namespace @slug | --clear-namespace]";
+const USAGE = "Usage: setup.js [--namespace @slug | --clear-namespace | --list-namespaces]";
 
 function parseArgs(argv) {
-  const options = { namespace: undefined, clear: false };
+  const options = { namespace: undefined, clear: false, list: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--clear-namespace") options.clear = true;
+    else if (arg === "--list-namespaces") options.list = true;
     else if (arg === "--namespace") options.namespace = argv[++i] ?? "";
     else if (arg.startsWith("--namespace=")) options.namespace = arg.slice("--namespace=".length);
     else throw new Error(`Unknown argument: ${arg}\n${USAGE}`);
   }
-  if (options.clear && options.namespace !== undefined) {
-    throw new Error(`Use either --namespace or --clear-namespace.\n${USAGE}`);
+  if ([options.clear, options.list, options.namespace !== undefined].filter(Boolean).length > 1) {
+    throw new Error(`Use only one of --namespace, --clear-namespace, or --list-namespaces.\n${USAGE}`);
   }
   if (options.namespace !== undefined && !normalizeNamespace(options.namespace)) {
     throw new Error(`Not a valid namespace: "${options.namespace}"\n${USAGE}`);
@@ -79,6 +80,13 @@ async function main() {
     return;
   }
 
+  if (options.list) {
+    // Printed as-is: the agent reads the table and picks the slug.
+    const result = runCli(["namespace", "list"], { timeout: 30_000 });
+    process.stdout.write(result.stdout || result.stderr);
+    process.exitCode = result.status ?? 1;
+    return;
+  }
   if (options.clear) {
     clearConfiguredNamespace();
     console.log("Cleared the plugin namespace.");

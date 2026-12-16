@@ -98,6 +98,10 @@ When the user wants sessions to go to a specific namespace, run the setup helper
 node "<setup.js path>" --namespace @acme
 ```
 
+The user may give a display name or a different capitalization instead of the slug.
+Run the helper with `--list-namespaces` to see their namespaces, pick the matching
+slug, and ask the user if none or more than one could match.
+
 The helper checks that the user belongs to `@acme`, then saves it to
 `~/.traces-plugin/config.json`. Sessions go there unless the session's folder has its
 own `.tracesrc` pin or a folder share rule, which keep priority. Running the helper

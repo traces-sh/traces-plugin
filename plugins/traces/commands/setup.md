@@ -1,6 +1,6 @@
 ---
 description: Download and connect the Traces CLI so sessions publish privately
-argument-hint: "[@namespace]"
+argument-hint: "namespace"
 allowed-tools: Bash(node:*)
 ---
 
@@ -14,11 +14,20 @@ for the browser login to finish:
 node "${CLAUDE_PLUGIN_ROOT}/scripts/setup.js"
 ```
 
-Arguments: `$ARGUMENTS`. If they name a namespace (for example `@acme`), run the
-helper with `--namespace @acme` to save it as the plugin's namespace; to remove a
-saved one, use `--clear-namespace`. The helper checks that the user belongs to the
-namespace before saving it. Sessions then go to that namespace, except in folders
-with their own `.tracesrc` pin or folder share rule.
+Arguments: `$ARGUMENTS`. If they name a namespace, it may not be the exact slug: it
+can be a display name, in any capitalization, with or without `@`. List the user's
+namespaces first:
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/scripts/setup.js" --list-namespaces
+```
+
+Pick the one whose slug or display name matches what they typed, then run the
+helper with `--namespace @slug` to save it as the plugin's namespace. If none or
+more than one could match, show the user the list and ask which one they mean;
+don't guess. To remove a saved namespace, use `--clear-namespace`. The helper checks
+that the user belongs to the namespace before saving it. Sessions then go to that
+namespace, except in folders with their own `.tracesrc` pin or folder share rule.
 
 The helper reuses existing Traces CLI credentials when present. If the user is not
 logged in, it starts the interactive browser login. Do not install a global CLI or add

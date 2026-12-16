@@ -179,6 +179,17 @@ test("setup.js refuses a namespace the user doesn't belong to", (t) => {
   assert.equal(existsSync(path.join(dir, "config.json")), false);
 });
 
+test("setup.js --list-namespaces prints the CLI's namespace list", (t) => {
+  const dir = tempDir(t);
+  const { cli } = fakeCli(dir);
+
+  const result = runScript("setup.js", ["--list-namespaces"], dir, cli);
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /@acme/);
+  assert.equal(existsSync(path.join(dir, "config.json")), false);
+});
+
 test("setup.js --clear-namespace removes the saved namespace", (t) => {
   const dir = tempDir(t);
   const { cli } = fakeCli(dir);
