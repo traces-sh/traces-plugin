@@ -177,6 +177,7 @@ of every session. The session still works.
 | `failed ... exit=... reason=...` | The CLI crashed or printed no result |
 | `failed ... code=NAMESPACE_CONFIG reason=...` | A plugin namespace is set but couldn't be applied, so the upload was skipped (see 4b) |
 | `skip ... reason=cli-not-installed (download started)` | First run; CLI downloading |
+| `skip ... reason=sharing-off folder=...` | A folder share rule (`traces share config`) of `off` covers the session; nothing uploaded |
 | `cli-install started / done / failed` | Background CLI download |
 
 ## 6. Dry-run the hooks without uploading

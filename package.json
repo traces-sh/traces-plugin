@@ -1,6 +1,6 @@
 {
   "name": "@traces/desktop-plugin",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "private": true,
   "description": "Thin desktop plugin wrapper for Traces MCP and local trace publishing.",
   "type": "module",

@@ -69,7 +69,11 @@ function main() {
 
   // Success payloads go to stdout; error payloads go to stderr.
   const payload = sharePayload(result.stdout) ?? sharePayload(result.stderr);
-  if (payload?.ok) {
+  if (payload?.ok && payload.data?.skipped) {
+    // A folder rule of "off" covers this session: the CLI succeeds without uploading.
+    const folder = payload.data.matchedPath ? ` folder=${payload.data.matchedPath}` : "";
+    log(`skip agent=${agent} reason=sharing-off${folder} source=${sourcePath}`);
+  } else if (payload?.ok) {
     const { traceId, visibility, namespaceSlug, sharedUrl } = payload.data ?? {};
     const namespace = namespaceSlug ? ` namespace=@${namespaceSlug}` : "";
     log(

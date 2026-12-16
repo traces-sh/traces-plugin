@@ -47,6 +47,20 @@ test("a successful share logs the trace URL", (t) => {
   );
 });
 
+test("a folder rule of off logs a skip, not a publish", (t) => {
+  // What the CLI prints when a folder share rule turns sharing off.
+  const payload = JSON.stringify({
+    ok: true,
+    data: { skipped: true, reason: "off", matchedPath: "/Users/me/secret" }
+  });
+  const logText = runShare(t, [payload]);
+  assert.match(
+    logText,
+    /skip agent=codex reason=sharing-off folder=\/Users\/me\/secret source=\/tmp\/session\.jsonl/
+  );
+  assert.doesNotMatch(logText, /published/);
+});
+
 test("a share error logs the CLI's code and message", (t) => {
   // The real CLI writes error payloads to stderr.
   const payload = JSON.stringify({
