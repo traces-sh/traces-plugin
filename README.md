@@ -78,8 +78,14 @@ claude plugin validate plugins/traces
 claude --plugin-dir plugins/traces
 ```
 
+Claude Code loads plugins when a session starts. A session that was already running
+when you installed doesn't have `/traces:setup` or the other `/traces:` commands, and
+its hooks don't publish it. Start a new session after installing. If you, or an agent,
+installed the plugin from inside a session, tell the user to start a new one before
+running any `/traces:` command.
+
 Claude Code runs the plugin hooks as soon as the plugin is enabled, so there is no
-trust step. Run `/traces:setup @my-org` once to download and connect the CLI and choose the
+trust step. In the new session, run `/traces:setup @my-org` once to download and connect the CLI and choose the
 namespace sessions go to (leave out the namespace to use the CLI's active one). `SessionStart`
 reminds you when it is not connected. `Stop` and `SessionEnd` publish the session's
 `transcript_path` privately in the background, and failures go to
@@ -95,7 +101,8 @@ codex plugin add traces@traces
 The `marketplace add` command is required: the ChatGPT desktop app can't add a
 Git marketplace by itself. After it runs, you can install with `codex plugin add`
 or, in the desktop app, open **Plugins**, select the `Traces` marketplace, and
-install `traces`. Start a new Codex chat afterward.
+install `traces`. Start a new Codex chat afterward: a chat that was already open
+when you installed doesn't load the plugin's skills or hooks.
 
 For local testing, add a checkout as a local marketplace (this folder, or the monorepo
 root):
