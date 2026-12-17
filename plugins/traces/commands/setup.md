@@ -29,6 +29,14 @@ don't guess. To remove a saved namespace, use `--clear-namespace`. The helper ch
 that the user belongs to the namespace before saving it. Sessions then go to that
 namespace, except in folders with their own `.tracesrc` pin or folder share rule.
 
+If they didn't name a namespace, read the helper's output. When it says
+`No plugin namespace is set` and the user belongs to more than one namespace (the
+`Member of N namespaces` line), tell them their sessions will go to their active
+namespace (the `Active namespace:` line), run `--list-namespaces`, show their other
+namespaces, and ask whether they want to auto-share traces to one of those instead.
+If they pick one, save it with `--namespace @slug`; otherwise leave it unset. Don't
+ask when they belong to only one namespace or a plugin namespace is already saved.
+
 The helper reuses existing Traces CLI credentials when present. If the user is not
 logged in, it starts the interactive browser login. Do not install a global CLI or add
 anything to `PATH`.

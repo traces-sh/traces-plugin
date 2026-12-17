@@ -66,6 +66,14 @@ user to install a global CLI or modify `PATH`.
 If the user names a namespace ("set up Traces for @acme"), add `--namespace @acme`.
 See "Choose a namespace" below.
 
+If they don't name one and the helper's output says `No plugin namespace is set`
+while showing more than one namespace (`Member of N namespaces`), tell them their
+sessions will go to their active namespace (the `Active namespace:` line), run the
+helper with `--list-namespaces`, and ask whether they want to auto-share traces to
+one of their other namespaces instead. Save their choice with `--namespace @slug`,
+or leave it unset. Don't ask when they belong to only one namespace or one is
+already saved.
+
 ### 3. Connect Traces search (optional)
 
 To let Codex search and read traces, the user signs in to the Traces MCP:

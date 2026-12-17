@@ -201,3 +201,14 @@ test("setup.js --clear-namespace removes the saved namespace", (t) => {
   assert.equal(existsSync(path.join(dir, "config.json")), false);
   assert.match(result.stdout, /No plugin namespace is set/);
 });
+
+// The setup prompts tell the agent to look for this phrase before asking which
+// namespace to use. Rewording it in setup.js must update the prompts too.
+test("setup prompts quote the helper's no-namespace message", () => {
+  const phrase = "No plugin namespace is set";
+  const pluginRoot = path.join(root, "plugins/traces");
+  assert.ok(readFileSync(path.join(scripts, "setup.js"), "utf8").includes(phrase));
+  for (const file of ["commands/setup.md", "skills/setup/SKILL.md"]) {
+    assert.ok(readFileSync(path.join(pluginRoot, file), "utf8").includes(phrase), file);
+  }
+});
